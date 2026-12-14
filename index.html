@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navidad IES Enrique Tierno Galván</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="tarjeta.css">
+</head>
+<body>
+    <!-- Paisaje -->
+    <div class="polo-norte" aria-hidden="true">
+        <div class="aurora"></div>
+
+        <svg class="montanas-svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
+            <!-- Montañas lejanas -->
+            <path class="montana-lejana" d="M0 320 L210 155 L420 295 L660 120 L920 285 L1180 145 L1440 275 L1440 520 L0 520 Z"></path>
+            <polygon class="nieve-pico" points="210,155 159,195 188,188 210,205 238,188 270,195"></polygon>
+            <polygon class="nieve-pico" points="660,120 605,160 638,153 660,170 690,153 723,160"></polygon>
+            <polygon class="nieve-pico" points="1180,145 1115,180 1150,174 1180,190 1212,174 1250,180"></polygon>
+
+            <!-- Montañas cercanas -->
+            <path class="montana-cercana" d="M0 370 L290 190 L560 355 L860 175 L1150 340 L1440 205 L1440 520 L0 520 Z"></path>
+            <polygon class="nieve-pico-fuerte" points="290,190 209,240 255,232 290,252 325,232 371,240"></polygon>
+            <polygon class="nieve-pico-fuerte" points="860,175 776,225 825,217 860,237 895,217 944,225"></polygon>
+
+            <!-- Suelo nevado -->
+            <path class="suelo-nieve" d="M0 395 Q360 365 720 398 T1440 385 L1440 520 L0 520 Z"></path>
+        </svg>
+    </div>
+
+    <div class="nieve"></div>
+
+    <div class="tapa" id="tapa">
+        <div class="sobre-4-solapas" id="sobre-4-solapas">
+            <div class="solapa solapa-arriba" aria-hidden="true"></div>
+                <button type="button" class="sello-cera" id="boton-abrir" aria-label="Abrir postal">
+                <img src="firma.webp" alt="Sello de cera IES Enrique Tierno Galván 2027">
+            </button>
+            <div class="sobre-texto">
+                <p class="tapa-sub">IES Enrique Tierno Galván</p>
+                <h2>Tienes una felicitación navideña</h2>
+            </div>
+        </div>
+    </div>
+
+    <main class="tarjeta">
+        <div class="contenido">
+            <section class="mensaje">
+                <div class="cabecera-tarjeta">Edición Especial · 2026–2027</div>
+                <h1 id="titulo-postal">¡FELIZ NAVIDAD!</h1>
+                <hr>
+                <p id="texto-principal">
+                    De parte del IES Enrique Tierno Galván os deseamos unas felices fiestas y un próspero 2027.
+                </p>
+                <p class="firma" id="texto-firma">
+                    Alumnado, profesorado y personal del centro, gracias por un año compartido.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" role="group" aria-label="Tipo de dedicatoria">
+                    <button type="button" class="btn btn-sm btn-dorado active" data-modo="general">General</button>
+                    <button type="button" class="btn btn-sm btn-outline-dorado" data-modo="clase">Compañeros/as</button>
+                    <button type="button" class="btn btn-sm btn-outline-dorado" data-modo="docentes">Profesorado</button>
+                    <button type="button" class="btn btn-sm btn-outline-light ms-sm-2" id="boton-cerrar">Cerrar sobre</button>
+
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-3" role="group" aria-label="Contacto y compartir">
+                    <button type="button" class="btn btn-sm btn-outline-dorado" id="btn-copiar-correo">Correo</button>
+                    <button type="button" class="btn btn-sm btn-outline-dorado" id="btn-copiar-telefono">Teléfono</button>
+                    <button type="button" class="btn btn-sm btn-outline-dorado" id="btn-compartir">Compartir</button>
+                </div>
+                <p id="aviso-accion" class="aviso-accion mt-2 mb-0" aria-live="polite"></p>
+
+                <div id="menu-compartir" class="menu-compartir mt-3" hidden>
+                    <p class="titulo-compartir mb-2">¿Cómo quieres compartir la felicitación?</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a id="opcion-correo" class="btn btn-sm btn-dorado" href="#">Correo electrónico</a>
+                        <button type="button" class="btn btn-sm btn-outline-dorado" id="opcion-redes">Redes sociales</button>
+                    </div>
+
+                    <div id="sub-redes" class="d-flex flex-wrap justify-content-center gap-2 mt-2" hidden>
+                        <a id="red-whatsapp" class="btn btn-sm btn-outline-dorado" target="_blank" rel="noopener noreferrer" href="#">WhatsApp</a>
+                        <button type="button" class="btn btn-sm btn-outline-dorado" id="red-instagram">Instagram</button>
+                        <button type="button" class="btn btn-sm btn-outline-dorado" id="btn-copiar-url">Copiar enlace</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <aside class="panel-detalles">
+                <div class="arbol-luces">
+
+                    <img src="christmas-pine-tree-cartoon-drawing-free-png.webp" alt=" " class="imagen-arbol">
+
+                    <span class="estrella">★</span>
+
+                    <span class="luz" style="top:17%; left:42%;"></span>
+                    <span class="luz" style="top:32%; left:34%;"></span>
+                    <span class="luz" style="top:34%; left:51%;"></span>
+                    <span class="luz" style="top:47%; left:24%;"></span>
+                    <span class="luz" style="top:49%; left:44%;"></span>
+                    <span class="luz" style="top:50%; left:62%;"></span>
+                    <span class="luz" style="top:62%; left:14%;"></span>
+                    <span class="luz" style="top:64%; left:36%;"></span>
+                    <span class="luz" style="top:64%; left:56%;"></span>
+                    <span class="luz" style="top:62%; left:74%;"></span>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <button type="button" id="boton-nieve" class="boton-esquina-izq" aria-label="Activar más nieve">
+        <img src="logoETG.jpeg" alt="I.E.S. Enrique Tierno Galván">
+    </button>
+    <script src="tarjeta.js"></script>
+</body>
+</html>
